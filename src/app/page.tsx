@@ -9,7 +9,10 @@ import {
   getSessionNyTime,
   type TradingSession,
 } from "@/lib/sessions";
-import { Globe, MapPin, Zap, Timer, AlertTriangle, Newspaper } from "lucide-react";
+import { Globe, MapPin, Zap, Timer, AlertTriangle, Newspaper, TrendingUp } from "lucide-react";
+import UnicornModel from "@/components/diagrams/UnicornModel";
+import InversionFVGModel from "@/components/diagrams/InversionFVGModel";
+import OTEModel from "@/components/diagrams/OTEModel";
 
 interface NewsEvent {
   title: string;
@@ -23,7 +26,9 @@ export default function Dashboard() {
   const [now, setNow] = useState(() => new Date());
   const [telegramStatus, setTelegramStatus] = useState<"unknown" | "ok" | "error">("unknown");
   const [newsEvents, setNewsEvents] = useState<NewsEvent[]>([]);
-  const [activeTab, setActiveTab] = useState<"sessions" | "news">("sessions");
+  const [activeTab, setActiveTab] = useState<"sessions" | "news" | "trading">("sessions");
+  const [tradingSection, setTradingSection] = useState<"killzones" | "entry-models">("killzones");
+  const [entryModel, setEntryModel] = useState<"mentorship" | "unicorn" | "ifvg" | "ote">("mentorship");
 
   // Update clock every second
   useEffect(() => {
@@ -184,6 +189,17 @@ export default function Dashboard() {
             </span>
           )}
         </button>
+        <button
+          onClick={() => setActiveTab("trading")}
+          className={`flex items-center gap-1.5 px-3 sm:px-4 py-2.5 text-[11px] sm:text-[12px] font-semibold uppercase tracking-[0.5px] border-b-2 transition-colors ${
+            activeTab === "trading"
+              ? "border-[#10b981] text-[#f1f5f9]"
+              : "border-transparent text-[#64748b] hover:text-[#94a3b8]"
+          }`}
+        >
+          <TrendingUp className="h-3.5 w-3.5" />
+          Trading
+        </button>
       </div>
 
       {/* Main Content */}
@@ -251,6 +267,165 @@ export default function Dashboard() {
             ) : (
               <p className="text-[#64748b] text-[13px]">No high-impact news this week.</p>
             )}
+          </div>
+        )}
+
+        {/* Trading Tab */}
+        {activeTab === "trading" && (
+          <div className="flex gap-4 sm:gap-6">
+            {/* Sidebar Menu */}
+            <nav className="shrink-0 w-44 sm:w-52 border-r border-white/[0.08] pr-4 sm:pr-6">
+              <ul className="space-y-1">
+                <li>
+                  <button
+                    onClick={() => setTradingSection("killzones")}
+                    className={`w-full text-left px-3 py-2 rounded-md text-[11px] sm:text-[12px] font-semibold uppercase tracking-[0.5px] transition-colors ${
+                      tradingSection === "killzones"
+                        ? "bg-[#10b981]/15 text-[#10b981] border border-[#10b981]/30"
+                        : "text-[#64748b] hover:text-[#94a3b8] hover:bg-white/[0.04]"
+                    }`}
+                  >
+                    ICT Killzones & Macros
+                  </button>
+                </li>
+                <li>
+                  <button
+                    onClick={() => setTradingSection("entry-models")}
+                    className={`w-full text-left px-3 py-2 rounded-md text-[11px] sm:text-[12px] font-semibold uppercase tracking-[0.5px] transition-colors ${
+                      tradingSection === "entry-models"
+                        ? "bg-[#10b981]/15 text-[#10b981] border border-[#10b981]/30"
+                        : "text-[#64748b] hover:text-[#94a3b8] hover:bg-white/[0.04]"
+                    }`}
+                  >
+                    Entry Models
+                  </button>
+                  {tradingSection === "entry-models" && (
+                    <ul className="mt-1 ml-3 space-y-0.5 border-l border-white/[0.08] pl-3">
+                      {([
+                        { key: "mentorship" as const, label: "ICT 2022 Mentorship" },
+                        { key: "unicorn" as const, label: "ICT Unicorn Model" },
+                        { key: "ifvg" as const, label: "Inversion FVG Model" },
+                        { key: "ote" as const, label: "Optimal Trade Entry" },
+                      ]).map((item) => (
+                        <li key={item.key}>
+                          <button
+                            onClick={() => setEntryModel(item.key)}
+                            className={`w-full text-left px-2 py-1.5 rounded text-[10px] sm:text-[11px] font-medium transition-colors ${
+                              entryModel === item.key
+                                ? "text-[#f59e0b] bg-[#f59e0b]/10"
+                                : "text-[#64748b] hover:text-[#94a3b8] hover:bg-white/[0.04]"
+                            }`}
+                          >
+                            {item.label}
+                          </button>
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+                </li>
+              </ul>
+            </nav>
+
+            {/* Content */}
+            <div className="flex-1 min-w-0">
+              {tradingSection === "killzones" && (
+                <div>
+                  <div className="flex items-center gap-2 mb-4">
+                    <TrendingUp className="h-3.5 w-3.5 text-[#10b981]" />
+                    <h2 className="text-[13px] font-bold text-[#10b981] uppercase tracking-[1px]">
+                      ICT Killzones & Macros
+                    </h2>
+                  </div>
+                  <div style={{ maxWidth: "800px" }} className="mx-auto rounded-lg border border-white/[0.08] bg-white/[0.02] p-2.5 sm:p-3">
+                    <img
+                      src="/ict-killzones-macros.png"
+                      alt="ICT Killzones & Macros — London, NY AM, NY Lunch+PM macros, Indices and Forex session times"
+                      className="w-full rounded-md"
+                    />
+                    <p className="text-[11px] text-[#94a3b8] mt-2 leading-relaxed">
+                      ICT Killzones და Macros დროები — London, New York AM, New York Lunch+PM მაკროები, ინდექსებისა და Forex-ის სესიების განრიგი EST (New York) და Tbilisi დროით.
+                    </p>
+                  </div>
+                </div>
+              )}
+
+              {tradingSection === "entry-models" && entryModel === "mentorship" && (
+                <div>
+                  <div className="flex items-center gap-2 mb-4">
+                    <TrendingUp className="h-3.5 w-3.5 text-[#10b981]" />
+                    <h2 className="text-[13px] font-bold text-[#10b981] uppercase tracking-[1px]">
+                      ICT 2022 Mentorship Model
+                    </h2>
+                  </div>
+                  <div className="space-y-4">
+                    {[
+                      { src: "/ict-2022-mentorship-1.png", title: "LQ Sweep → MSS → FVG", desc: "ლიკვიდობის sweep, Market Structure Shift და Fair Value Gap-ზე შესვლა. სქემატური მოდელი." },
+                      { src: "/ict-2022-mentorship-2.png", title: "Range → FVG Entry (NY Midnight / London Open)", desc: "რეინჯის ფორმირება, LQ Sweep, MSS და FVG-ზე Trade Entry. NY Midnight და London Open დროის კონტექსტში." },
+                      { src: "/ict-2022-mentorship-3.png", title: "OTE on Return to PD Array", desc: "Optimal Trade Entry — Fibonacci 0.618-0.786 ზონაში შესვლა PD Array-ზე დაბრუნებისას." },
+                      { src: "/ict-2022-mentorship-4.png", title: "FVG Entry on PD Array (NY Open)", desc: "რეინჯის sweep → MSS → FVG-ზე შესვლა PD Array-ზე დაბრუნებისას. NY Open კონტექსტში." },
+                      { src: "/ict-2022-mentorship-5.png", title: "Real Chart Example — Return to FVG", desc: "რეალური ჩარტის მაგალითი (candlestick). LQ Sweep, MSS და Trade Entry on Return to FVG." },
+                    ].map((item) => (
+                      <div key={item.src} className="rounded-lg border border-white/[0.08] bg-white/[0.02] p-2.5 sm:p-3">
+                        <h3 className="text-[12px] font-bold text-[#f1f5f9] mb-2 uppercase tracking-[0.5px]">{item.title}</h3>
+                        <img src={item.src} alt={item.title} className="w-full rounded-md" />
+                        <p className="text-[11px] text-[#94a3b8] mt-2 leading-relaxed">{item.desc}</p>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              )}
+
+              {tradingSection === "entry-models" && entryModel === "unicorn" && (
+                <div>
+                  <div className="flex items-center gap-2 mb-4">
+                    <TrendingUp className="h-3.5 w-3.5 text-[#10b981]" />
+                    <h2 className="text-[13px] font-bold text-[#10b981] uppercase tracking-[1px]">
+                      ICT Unicorn Model
+                    </h2>
+                  </div>
+                  <div className="rounded-lg border border-white/[0.08] bg-white/[0.02] p-2.5 sm:p-3">
+                    <UnicornModel />
+                    <p className="text-[11px] text-[#94a3b8] mt-2 leading-relaxed">
+                      Unicorn Model — Breaker Block-ისა და FVG-ის overlap ზონა. SSL Sweep → MSS → Breaker+FVG overlap-ზე entry. ყველაზე მაღალი ალბათობის სეტაპი.
+                    </p>
+                  </div>
+                </div>
+              )}
+
+              {tradingSection === "entry-models" && entryModel === "ifvg" && (
+                <div>
+                  <div className="flex items-center gap-2 mb-4">
+                    <TrendingUp className="h-3.5 w-3.5 text-[#10b981]" />
+                    <h2 className="text-[13px] font-bold text-[#10b981] uppercase tracking-[1px]">
+                      Inversion FVG Model
+                    </h2>
+                  </div>
+                  <div className="rounded-lg border border-white/[0.08] bg-white/[0.02] p-2.5 sm:p-3">
+                    <InversionFVGModel />
+                    <p className="text-[11px] text-[#94a3b8] mt-2 leading-relaxed">
+                      Inversion FVG — Bearish FVG რომელიც price-მა გაარღვია, იცვლის როლს და ხდება Support. Pullback-ზე entry IFVG ზონაში.
+                    </p>
+                  </div>
+                </div>
+              )}
+
+              {tradingSection === "entry-models" && entryModel === "ote" && (
+                <div>
+                  <div className="flex items-center gap-2 mb-4">
+                    <TrendingUp className="h-3.5 w-3.5 text-[#10b981]" />
+                    <h2 className="text-[13px] font-bold text-[#10b981] uppercase tracking-[1px]">
+                      Optimal Trade Entry
+                    </h2>
+                  </div>
+                  <div className="rounded-lg border border-white/[0.08] bg-white/[0.02] p-2.5 sm:p-3">
+                    <OTEModel />
+                    <p className="text-[11px] text-[#94a3b8] mt-2 leading-relaxed">
+                      OTE — Fibonacci 0.618–0.786 retracement ზონაში შესვლა displacement-ის შემდეგ. ოპტიმალური entry PD Array-სთან კომბინაციაში.
+                    </p>
+                  </div>
+                </div>
+              )}
+            </div>
           </div>
         )}
       </div>
