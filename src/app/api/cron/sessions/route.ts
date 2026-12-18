@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
-import { sessions, isSessionActive } from "@/lib/sessions";
+import { sessions, isSessionActive, getSessionNyTime } from "@/lib/sessions";
 import type { TradingSession } from "@/lib/sessions";
 
 
@@ -82,7 +82,7 @@ export async function GET(req: NextRequest) {
         `🟢 <b>SESSION OPEN</b>\n\n` +
         `📍 <b>${session.name}</b>\n` +
         `🇬🇪 Georgia: ${session.georgianTime}\n` +
-        `🇺🇸 New York: ${session.nyTime}\n` +
+        `🇺🇸 New York: ${getSessionNyTime(session)}\n` +
         `⏱ ხანგრძლივობა: ${duration}სთ\n\n` +
         `📝 ${session.description}`;
 
@@ -101,7 +101,7 @@ export async function GET(req: NextRequest) {
         text +=
           `⏭ შემდეგი: <b>${next.name}</b>\n` +
           `🇬🇪 Georgia: ${next.georgianTime}\n` +
-          `🇺🇸 New York: ${next.nyTime}`;
+          `🇺🇸 New York: ${getSessionNyTime(next)}`;
       } else {
         text += `ყველა სესია დახურულია.`;
       }

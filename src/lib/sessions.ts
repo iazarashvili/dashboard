@@ -153,3 +153,26 @@ export function formatCountdown(totalMinutes: number): string {
   if (h === 0) return `${m}m`;
   return `${h}h ${m}m`;
 }
+
+/**
+ * Get the NY local time range for a session, accounting for DST.
+ */
+export function getSessionNyTime(session: TradingSession): string {
+  const now = new Date();
+  const y = now.getUTCFullYear();
+  const mo = now.getUTCMonth();
+  const d = now.getUTCDate();
+
+  const startDate = new Date(Date.UTC(y, mo, d, session.utcStart));
+  const endDate = new Date(Date.UTC(y, mo, d, session.utcEnd));
+
+  const fmt = (date: Date) =>
+    date.toLocaleTimeString("en-US", {
+      hour: "2-digit",
+      minute: "2-digit",
+      hour12: false,
+      timeZone: "America/New_York",
+    });
+
+  return `${fmt(startDate)} - ${fmt(endDate)}`;
+}

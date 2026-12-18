@@ -6,6 +6,7 @@ import {
   isSessionActive,
   minutesUntilSession,
   formatCountdown,
+  getSessionNyTime,
   type TradingSession,
 } from "@/lib/sessions";
 import { Globe, MapPin, Zap, Timer, AlertTriangle, Newspaper } from "lucide-react";
@@ -58,9 +59,14 @@ export default function Dashboard() {
   const geoTime = new Date(now.getTime() + 4 * 60 * 60 * 1000);
   const geoStr = geoTime.toISOString().slice(11, 19);
 
-  // NY time (UTC-5)
-  const nyTime = new Date(now.getTime() - 5 * 60 * 60 * 1000);
-  const nyStr = nyTime.toISOString().slice(11, 19);
+  // NY time (DST-aware)
+  const nyStr = now.toLocaleTimeString("en-US", {
+    hour: "2-digit",
+    minute: "2-digit",
+    second: "2-digit",
+    hour12: false,
+    timeZone: "America/New_York",
+  });
 
   // UTC time
   const utcStr = now.toISOString().slice(11, 19);
@@ -350,7 +356,7 @@ function SessionCard({
         <div className="flex items-center gap-1.5">
           <span className="text-[10px] text-[#64748b] uppercase">NY:</span>
           <span className="text-[11px] sm:text-[12px] font-mono font-semibold text-[#94a3b8]">
-            {session.nyTime}
+            {getSessionNyTime(session)}
           </span>
         </div>
       </div>
